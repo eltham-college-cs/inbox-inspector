@@ -1,0 +1,79 @@
+/* Eltham Cyber apps — shared KS3 illustrated theme */
+:root{
+  --ink:#1F1A3D; --ink2:#2E2858; --sky:#E8F4FF; --paper:#FFFFFF; --soft:#F4F6FC; --line:#E3E6F0;
+  --coral:#FF6B4A; --rust:#C2410C; --rust-bg:#FFE2D9; --yellow:#FFC93C; --mint:#5EF0C8; --teal:#0E8F82; --teal-bg:#D3F5F1;
+  --violet:#7C5CFF; --violet2:#9C84FF; --muted:#4B4870; --muted2:#6B6890;
+  --display:Fredoka,"Trebuchet MS",system-ui,sans-serif; --body:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--sky);color:var(--ink);font:17px/1.5 var(--body);min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:4px solid var(--violet);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;line-height:1.15}
+.mono{font-family:var(--mono)}
+.hidden{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* top bar */
+.topbar{background:var(--ink);color:#fff}
+.topbar .in{max-width:1360px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font:700 24px var(--display)}
+.brand span{color:var(--yellow)}
+.levels{display:flex;flex-wrap:wrap;gap:8px}
+.lvl{border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px;background:var(--ink2);color:#fff;min-height:40px}
+.lvl.on{background:var(--mint);color:var(--ink)}
+.lvl.done::after{content:" ✓"}
+.lvl.locked{color:#B9B5DC;background:transparent;border:2px dashed #4B4580}
+.tb-right{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{background:var(--ink2);border-radius:12px;padding:8px 14px;font-weight:800}
+.tag.gold{background:var(--yellow);color:var(--ink);font-family:var(--display);font-weight:700}
+.modebar{background:var(--yellow);color:var(--ink);text-align:center;font-weight:800;padding:6px 12px;font-size:14px}
+
+.wrap{max-width:1360px;margin:0 auto;padding:22px 24px 40px}
+.card{background:var(--paper);border:4px solid var(--ink);border-radius:22px;box-shadow:0 7px 0 var(--ink)}
+.pad{padding:16px}
+.btn{border:4px solid var(--ink);border-radius:16px;padding:12px 18px;font:700 18px var(--display);box-shadow:0 5px 0 var(--ink);background:#fff;min-height:48px;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.btn.coral{background:var(--coral);color:#fff}
+.btn.gold{background:var(--yellow)}
+.btn.mint{background:var(--mint)}
+.btn.small{font-size:15px;padding:8px 12px;min-height:42px;border-width:3px;box-shadow:0 4px 0 var(--ink)}
+.chip{border:3px solid var(--ink);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;background:#fff;min-height:40px}
+.chip.on{background:var(--yellow)}
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-weight:800;font-size:14px;background:var(--rust);color:#fff}
+
+/* Byte */
+.byte-row{display:flex;gap:10px;align-items:flex-end}
+.bubble{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 12px;font-weight:800;font-size:15px;line-height:1.35}
+.bubble.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bubble.dark b{color:var(--yellow)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes slidein{0%{transform:translateY(12px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes stamp{0%{transform:scale(2.2) rotate(-14deg);opacity:0}60%{transform:scale(.92) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bob{animation:bob 3s ease-in-out infinite}
+.blink{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+.glow{animation:glow 1.4s ease-in-out infinite}
+.pop{animation:pop .45s ease-out both}
+.slidein{animation:slidein .4s ease-out both}
+.shake{animation:shake .35s}
+
+/* overlay / modal */
+.overlay{position:fixed;inset:0;background:rgba(31,26,61,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal{max-width:520px;width:100%;padding:24px}
+.modal h2{font-size:30px;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.field label{font-weight:800}
+.field input,.field textarea{font:600 18px var(--body);border:3px solid var(--ink);border-radius:14px;padding:10px 12px;background:var(--soft);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 20px;border-radius:14px;transition:transform .3s;z-index:60;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.progress{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--mint);transition:width .4s}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.byte-row svg{flex:none}
